@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Maktab Portali | SMART EDU 2026</title>
+  <style>
+    /* ===== GLOBAL STYLES ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #818cf8;
+      --secondary: #8b5cf6;
+      --accent: #ec4899;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --dark: #1f2937;
+      --light: #f9fafb;
+      --gray: #9ca3af;
+      --gradient: linear-gradient(135deg, #6366f1, #8b5cf6, #d946ef);
+      --glass: rgba(255, 255, 255, 0.95);
+      --glass-border: rgba(255, 255, 255, 0.2);
+      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    body {
+      background: linear-gradient(125deg, #667eea 0%, #764ba2 50%, #a855f7 100%);
+      min-height: 100vh;
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ===== CUSTOM SCROLLBAR ===== */
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--primary), var(--secondary));
+      border-radius: 6px;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3, h4 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--glass-border);
+      animation: slideDown 0.5s ease;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+    }
+
+    header h1 {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 32px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    header h1:hover {
+      transform: scale(1.05);
+    }
+
+    /* ===== USER INFO ===== */
+    #user-info {
+      background: var(--gradient);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.5);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* ===== NAVIGATION BUTTONS ===== */
+    nav {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    nav button, nav a {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav button::before, nav a::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    nav button:hover::before, nav a:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    nav button:hover, nav a:hover {
+      background: var(--gradient);
+      color: white;
+      border-color: transparent;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(99, 102, 241, 0.5);
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    main {
+      padding: 50px 0;
+      animation: fadeIn 0.8s ease;
+    }
+
+    /* ===== SEARCH SECTION ===== */
+    .search-section {
+      margin-bottom: 40px;
+    }
+
+    .search-container {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 24px;
+      color: white;
+      z-index: 2;
+    }
+
+    #search-input {
+      width: 100%;
+      padding: 20px 60px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 60px;
+      font-size: 18px;
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    #search-input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    #search-input:focus {
+      outline: none;
+      border-color: white;
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.1);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .search-clear:hover {
+      background: rgba(255, 255, 255, 0.4);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    /* ===== CATEGORY FILTER ===== */
+    .category-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 40px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 25px;
+      border-radius: 70px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .category-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: white;
+      padding: 14px 35px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 16px;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .category-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .category-btn:hover::after {
+      left: 100%;
+    }
+
+    .category-btn.active {
+      background: white;
+      color: var(--primary);
+      border-color: white;
+      box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    .category-btn:hover {
+      background: white;
+      color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    /* ===== NEWS GRID ===== */
+    #news-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 35px;
+      margin-bottom: 50px;
+    }
+
+    .news-card {
+      background: white;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .news-card:hover {
+      transform: translateY(-20px) scale(1.02);
+      box-shadow: 0 40px 70px -10px rgba(99, 102, 241, 0.5);
+    }
+
+    .news-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--gradient);
+      transform: scaleX(0);
+      transition: transform 0.5s ease;
+    }
+
+    .news-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .news-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .news-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .news-info {
+      padding: 30px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-info h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: var(--dark);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .news-info p {
+      color: #4b5563;
+      font-size: 16px;
+      margin-bottom: 25px;
+      line-height: 1.7;
+      flex-grow: 1;
+    }
+
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .meta-tag {
+      display: inline-block;
+      background: var(--gradient);
+      color: white;
+      padding: 8px 22px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    }
+
+    .news-stats {
+      display: flex;
+      gap: 20px;
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    .news-stats span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ===== MODAL ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+
+    .modal.active {
+      display: flex;
+      animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-content {
+      background: white;
+      max-width: 900px;
+      width: 95%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 60px;
+      padding: 50px;
+      box-shadow: 0 50px 100px -20px rgba(99, 102, 241, 0.5);
+      position: relative;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 30px;
+      right: 35px;
+      font-size: 40px;
+      cursor: pointer;
+      color: var(--primary);
+      transition: all 0.4s ease;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #f1f3f5;
+    }
+
+    .close-modal:hover {
+      background: var(--gradient);
+      color: white;
+      transform: rotate(180deg) scale(1.1);
+    }
+
+    #modal-image {
+      width: 100%;
+      max-height: 450px;
+      object-fit: cover;
+      border-radius: 40px;
+      margin: 25px 0;
+      box-shadow: var(--shadow);
+    }
+
+    /* ===== COMMENTS SECTION ===== */
+    .comments-section {
+      margin-top: 40px;
+      padding: 30px;
+      background: #f8fafc;
+      border-radius: 40px;
+    }
+
+    .comments-section h4 {
+      font-size: 24px;
+      margin-bottom: 25px;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .comments-list {
+      max-height: 400px;
+      overflow-y: auto;
+      margin-bottom: 25px;
+    }
+
+    .comment-item {
+      background: white;
+      padding: 20px;
+      border-radius: 30px;
+      margin-bottom: 15px;
+      border: 1px solid #e5e7eb;
+      animation: scaleIn 0.3s ease;
+    }
+
+    .comment-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .comment-author {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .comment-date {
+      color: var(--gray);
+      font-size: 12px;
+    }
+
+    .comment-text {
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 15px;
+    }
+
+    #comment-input {
+      flex: 1;
+      padding: 15px 25px;
+      border: 2px solid #e5e7eb;
+      border-radius: 40px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    #comment-input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    }
+
+    .comment-btn {
+      background: var(--gradient);
+      color: white;
+      border: none;
+      padding: 15px 35px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .comment-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+    }
+
+    /* ===== LIKE BUTTON ===== */
+    .like-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .like-btn {
+      background: none;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 15px 35px;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .like-btn.liked {
+      background: var(--gradient);
+      color: white;
+      border-color: transparent;
+      transform: scale(1.05);
+    }
+
+    .like-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .like-count {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* ===== FORMS ===== */
+    .form-section, .auth-box {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 50px;
+      border-radius: 60px;
+      box-shadow: var(--shadow);
+      margin: 30px auto;
+      max-width: 750px;
+      border: 1px solid var(--glass-border);
+      animation: scaleIn 0.5s ease;
+    }
+
+    .auth-box {
+      max-width: 550px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group label {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: var(--gray);
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 18px 25px 18px 55px;
+      border: 2px solid #e5e7eb;
+      border-radius: 50px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    textarea {
+      padding: 18px 25px;
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.2);
+      transform: scale(1.02);
+    }
+
+    /* ===== PASSWORD STRENGTH INDICATOR ===== */
+    .password-strength {
+      margin-top: 10px;
+      height: 8px;
+      border-radius: 4px;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+
+    .strength-bar {
+      height: 100%;
+      width: 0;
+      transition: all 0.3s ease;
+      border-radius: 4px;
+    }
+
+    .strength-bar.weak {
+      width: 33.33%;
+      background: var(--danger);
+    }
+
+    .strength-bar.medium {
+      width: 66.66%;
+      background: var(--warning);
+    }
+
+    .strength-bar.strong {
+      width: 100%;
+      background: var(--success);
+    }
+
+    .strength-text {
+      font-size: 14px;
+      margin-top: 5px;
+      color: var(--gray);
+    }
+
+    .password-requirements {
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 5px;
+      padding-left: 20px;
+    }
+
+    .password-requirements li {
+      margin-bottom: 3px;
+    }
+
+    .password-requirements li.valid {
+      color: var(--success);
+    }
+
+    /* ===== PROFILE CARD ===== */
+    .profile-badge {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 30px 45px;
+      border-radius: 70px;
+      margin-bottom: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 35px;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow);
+      animation: slideDown 0.5s ease;
+    }
+
+    .profile-badge span {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--dark);
+      background: white;
+      padding: 10px 25px;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ===== IMAGE PREVIEW ===== */
+    .image-preview {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 40px;
+      border: 4px dashed var(--primary);
+      background: #f8f9fa;
+      margin: 15px 0;
+    }
+
+    /* ===== LOADING ANIMATION ===== */
+    .loading {
+      text-align: center;
+      padding: 70px;
+      color: white;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 40px;
+      text-align: center;
+      color: var(--dark);
+      font-weight: 600;
+      border-top: 1px solid var(--glass-border);
+      margin-top: 60px;
+    }
+
+    /* ===== UTILITY CLASSES ===== */
+    .hidden {
+      display: none !important;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 1024px) {
+      #news-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      
+      header .container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+
+      #news-list {
+        grid-template-columns: 1fr;
+      }
+
+      .category-filter {
+        border-radius: 30px;
+        padding: 20px;
+      }
+
+      .profile-badge {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .modal-content {
+        padding: 30px;
+      }
+
+      .comment-form {
+        flex-direction: column;
+      }
+
+      .search-container {
+        max-width: 100%;
+      }
+
+      #search-input {
+        font-size: 16px;
+        padding: 15px 45px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .category-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+
+      .news-card h3 {
+        font-size: 20px;
+      }
+
+      .like-btn {
+        padding: 10px 20px;
+        font-size: 16px;
+      }
+
+      .form-section, .auth-box {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1 onclick="location.reload()">🏫 SMART SCHOOL 2026</h1>
+    <nav>
+      <span id="user-info">Mehmon</span>
+      <button id="logout-btn" class="hidden">🚪 Chiqish</button>
+      <button id="show-login-btn">🔑 Kirish / Ro'yxat</button>
+    </nav>
+  </div>
+</header>
+
+<!-- AUTH SECTION -->
+<div id="auth-section" class="hidden">
+  <div class="auth-box" id="login-box">
+    <h2 style="color:var(--primary); margin-bottom: 30px; font-size: 32px;">🔐 Tizimga kirish</h2>
+    <form id="login-form">
+      <div class="form-group">
+        <label>👤</label>
+        <input type="text" id="login-username" placeholder="Foydalanuvchi nomi" required>
+      </div>
+      <div class="form-group">
+        <label>🔒</label>
+        <input type="password" id="login-password" placeholder="Parol" required>
+      </div>
+      <button type="submit">Kirish</button>
+    </form>
+    <p style="text-align: center; margin-top: 30px;">
+      Hisobingiz yo'qmi? 
+      <span id="to-signup" style="color:var(--primary); font-weight:700; cursor:pointer; text-decoration: underline;">Ro'yxatdan o'tish</span>
+    </p>
+  </div>
+
+  <div class="auth-box hidden" id="signup-box">
+    <h2 style="color:var(--primary); margin-bottom: 30px; font-size: 32px;">📝 Ro'yxatdan o'tish</h2>
+    <form id="signup-form">
+      <div class="form-group">
+        <label>👤</label>
+        <input type="text" id="signup-username" placeholder="Login" required minlength="3">
+      </div>
+      <div class="form-group">
+        <label>🔒</label>
+        <input type="password" id="signup-password" placeholder="Parol" required>
+      </div>
+      <div class="password-strength">
+        <div class="strength-bar" id="strength-bar"></div>
+      </div>
+      <div class="strength-text" id="strength-text">Parol kuchini tekshiring</div>
+      <ul class="password-requirements" id="password-requirements">
+        <li id="req-length">🔴 Kamida 7 ta belgi</li>
+        <li id="req-number">🔴 Kamida 1 ta raqam</li>
+        <li id="req-uppercase">🔴 Kamida 1 ta katta harf</li>
+        <li id="req-lowercase">🔴 Kamida 1 ta kichik harf</li>
+        <li id="req-special">🔴 Kamida 1 ta maxsus belgi (!@#$%^&*)</li>
+      </ul>
+      
+      <div class="form-group">
+        <label>📝</label>
+        <input type="text" id="signup-fullname" placeholder="To'liq ismingiz" required>
+      </div>
+      <div class="form-group">
+        <label>📚</label>
+        <input type="text" id="signup-class" placeholder="Sinf (masalan: 9A)">
+      </div>
+      <div class="form-group">
+        <label>🏫</label>
+        <input type="text" id="signup-school" placeholder="Maktab nomi" required>
+      </div>
+      <select id="signup-role">
+        <option value="user">👨‍🎓 O'quvchi</option>
+        <option value="teacher">👨‍🏫 O'qituvchi</option>
+        <option value="admin">👑 Admin</option>
+      </select>
+      <button type="submit" id="signup-submit" disabled>Ro'yxatdan o'tish</button>
+    </form>
+    <p style="text-align: center; margin-top: 30px;">
+      Akkountingiz bormi? 
+      <span id="to-login" style="color:var(--primary); font-weight:700; cursor:pointer; text-decoration: underline;">Kirish</span>
+    </p>
+  </div>
+</div>
+
+<main class="container">
+  <!-- Profile Card -->
+  <div id="profile-card" class="profile-badge hidden"></div>
+
+  <!-- Add News Section -->
+  <section id="add-news-section" class="form-section hidden">
+    <h2 style="color:var(--primary); margin-bottom: 30px;">➕ Yangilik qo'shish</h2>
+    <form id="news-form">
+      <input type="text" id="news-title" placeholder="Sarlavha" required>
+      <textarea id="news-content" placeholder="To'liq matn..." required rows="6"></textarea>
+      
+      <select id="news-category" required>
+        <option value="Fan">📚 Fan</option>
+        <option value="Madaniyat">🎨 Madaniyat</option>
+        <option value="Sport">⚽ Sport</option>
+        <option value="Texnologiya">💻 Texnologiya</option>
+        <option value="Umumiy">📢 Umumiy</option>
+      </select>
+
+      <input type="file" id="image-upload" accept="image/*">
+      <img id="image-preview" class="image-preview hidden" alt="Preview">
+      <input type="hidden" id="news-image">
+      
+      <button type="submit">📤 Yangilikni joylash</button>
+    </form>
+  </section>
+
+  <!-- Search Section -->
+  <section class="search-section">
+    <div class="search-container">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Yangiliklarni qidirish... (sarlavha yoki matn bo'yicha)">
+      <button class="search-clear" id="search-clear">✕</button>
+    </div>
+  </section>
+
+  <!-- Category Filter -->
+  <section>
+    <div class="category-filter" id="category-filter">
+      <button class="category-btn active" data-cat="barchasi">🌟 Barchasi</button>
+      <button class="category-btn" data-cat="Fan">📚 Fan</button>
+      <button class="category-btn" data-cat="Madaniyat">🎨 Madaniyat</button>
+      <button class="category-btn" data-cat="Sport">⚽ Sport</button>
+      <button class="category-btn" data-cat="Texnologiya">💻 Texnologiya</button>
+    </div>
+    
+    <!-- Loading Indicator -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      Yangiliklar yuklanmoqda...
+    </div>
+    
+    <!-- News List -->
+    <div id="news-list"></div>
+  </section>
+</main>
+
+<!-- News Modal -->
+<div id="news-modal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h2 id="modal-title" style="color:var(--primary); font-size: 32px;"></h2>
+    <img id="modal-image" src="" alt="News image" style="display: none;">
+    
+    <div class="like-container">
+      <button class="like-btn" id="like-btn">
+        <span>❤️</span> Like
+      </button>
+      <span class="like-count" id="like-count">0</span>
+    </div>
+    
+    <p id="modal-content" style="font-size: 18px; line-height: 1.9; margin: 25px 0;"></p>
+    
+    <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-bottom: 30px;">
+      <span id="modal-category" class="meta-tag"></span>
+      <span id="modal-date" style="color:var(--primary); font-weight: 600;"></span>
+      <span id="modal-author" style="color:var(--gray);">👤 Admin</span>
+    </div>
+
+    <!-- Comments Section -->
+    <div class="comments-section">
+      <h4>
+        <span>💬</span> Izohlar (<span id="comment-count">0</span>)
+      </h4>
+      <div class="comments-list" id="comments-list"></div>
+      
+      <div class="comment-form">
+        <input type="text" id="comment-input" placeholder="Izoh qoldiring...">
+        <button class="comment-btn" id="comment-btn">Yuborish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 SMART SCHOOL PORTAL | Barcha huquqlar himoyalangan</p>
+  <p style="margin-top: 15px; font-size: 14px;">🌟 9+ Yangilik | Full Responsive | Like & Comment</p>
+</footer>
+
+<script>
+  (function() {
+    // ===== TO'G'RILANGAN HASH FUNCTION (deterministic) =====
+    function secureHash(str) {
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        const char = str.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+      }
+      // Har doim bir xil hash qaytarish uchun toString(36) ishlatiladi
+      return Math.abs(hash).toString(36);
+    }
+
+    // ===== PASSWORD VALIDATION =====
+    function validatePassword(password) {
+      const requirements = {
+        length: password.length >= 7,
+        number: /[0-9]/.test(password),
+        uppercase: /[A-Z]/.test(password),
+        lowercase: /[a-z]/.test(password),
+        special: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)
+      };
+
+      document.getElementById('req-length').innerHTML = (requirements.length ? '✅' : '🔴') + ' Kamida 7 ta belgi';
+      document.getElementById('req-number').innerHTML = (requirements.number ? '✅' : '🔴') + ' Kamida 1 ta raqam';
+      document.getElementById('req-uppercase').innerHTML = (requirements.uppercase ? '✅' : '🔴') + ' Kamida 1 ta katta harf';
+      document.getElementById('req-lowercase').innerHTML = (requirements.lowercase ? '✅' : '🔴') + ' Kamida 1 ta kichik harf';
+      document.getElementById('req-special').innerHTML = (requirements.special ? '✅' : '🔴') + ' Kamida 1 ta maxsus belgi';
+
+      const strengthBar = document.getElementById('strength-bar');
+      const strengthText = document.getElementById('strength-text');
+      const validCount = Object.values(requirements).filter(Boolean).length;
+
+      strengthBar.className = 'strength-bar';
+      if (validCount <= 2) {
+        strengthBar.classList.add('weak');
+        strengthText.innerHTML = '🔴 Zaif parol';
+      } else if (validCount <= 4) {
+        strengthBar.classList.add('medium');
+        strengthText.innerHTML = '🟡 O\'rtacha parol';
+      } else {
+        strengthBar.classList.add('strong');
+        strengthText.innerHTML = '🟢 Kuchli parol';
+      }
+
+      return Object.values(requirements).every(Boolean);
+    }
+
+    // ===== DATA STORAGE - NEW VERSION (v6) =====
+    let users = JSON.parse(localStorage.getItem('smartSchoolUsers_v6')) || [];
+    let news = JSON.parse(localStorage.getItem('smartSchoolNews_v6')) || [];
+    let comments = JSON.parse(localStorage.getItem('smartSchoolComments_v6')) || {};
+    let likes = JSON.parse(localStorage.getItem('smartSchoolLikes_v6')) || {};
+
+    // ===== DEFAULT NEWS - 9 TA YANGILIK (NEWS7 O'CHIRILGAN) =====
+    if (news.length === 0) {
+      news = [
+        {
+          id: 'news1',
+          title: "🏆 Fan Olimpiadasi 2026 - Buyuk G'alaba",
+          content: "Maktabimiz o'quvchilari shahar fan olimpiadasida 1-o'rinni egalladi! Matematika, Fizika va Kimyo fanlaridan jami 15 ta medal. Xususan, matematika fanidan 5 ta oltin, fizikadan 4 ta kumush va kimyodan 6 ta bronza medali. Bu maktab tarixidagi eng yaxshi natijadir! O'quvchilarimizni tabriklaymiz!",
+          image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600",
+          category: "Fan",
+          date: new Date().toLocaleDateString('uz-UZ'),
+          author: "Admin"
+        },
+        {
+          id: 'news2',
+          title: "⚽ Maktab Kubogi - Super Final",
+          content: "9-sinf va 11-sinf jamoalari o'rtasidagi final o'yini 25-may kuni soat 15:00 da bo'lib o'tadi. Final uchrashuvi maktab stadionida o'tkaziladi. Barcha o'quvchilar va ota-onalarni taklif qilamiz! O'yindan so'ng sovrinlar topshiriladi va konsert dasturi bo'lib o'tadi.",
+          image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600",
+          category: "Sport",
+          date: new Date().toLocaleDateString('uz-UZ'),
+          author: "Admin"
+        },
+        {
+          id: 'news3',
+          title: "🎨 San'at Haftaligi 2026",
+          content: "25-apreldan 30-aprelgacha san'at haftaligi o'tkaziladi. Rasm, musiqa va teatr tanlovlarida qatnashing! Eng yaxshi ishtirokchilar grantlar bilan taqdirlanadi. Hafta davomida ustalar bilan uchrashuvlar, master-klasslar va ko'rgazmalar tashkil etiladi.",
+          image: "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=600",
+          category: "Madaniyat",
+          date: new Date().toLocaleDateString('uz-UZ'),
+          author: "Admin"
+        },
+        {
+          id: 'news4',
+          title: "💻 Yangi IT Laboratoriya - 3D Printerlar",
+          content: "Maktabimizda zamonaviy IT laboratoriya ochildi. 20 ta yangi kompyuter va 3D printerlar o'rnatildi. Endi o'quvchilarimiz dasturlash, robototexnika va 3D modellashtirish bilan shug'ullanish imkoniyatiga ega. Laboratoriya har kuni 14:00 dan 18:00 gacha ochiq.",
+          image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600",
+          category: "Texnologiya",
+          date: new Date().toLocaleDateString('uz-UZ'),
+          author: "Admin"
+        },
+        {
+          id: 'news5',
+          title: "📚 500+ Yangi Kitoblar",
+          content: "Kutubxonamizga 500 dan ortiq yangi badiiy va ilmiy adabiyotlar keltirildi. Jumladan, jahon adabiyoti klassiklari, zamonaviy yozuvchilar asarlari va ilmiy-ommabop kitoblar. Yangi adabiyotlar bilan tanishish uchun kutubxonaga tashrif buyuring!",
+          image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600",
+          category: "Madaniyat",
+          date: new Date().toLocaleDateString('uz-UZ'),
+          author: "Admin"
+        },
+        {
+          id: 'news6',
+          title: "🔬 Ilmiy Loyihalar Tanlovi - 1 000 000 so'm",
+          content: "O'quvchilar o'rtasida ilmiy loyihalar tanlovi e'lon qilindi. Eng yaxshi loyihalar viloyat bosqichiga yo'llanma oladi va 1 000 000 so'm pul mukofoti bilan taqdirlanadi. Tanlovda ishtirok etish uchun 15-maygacha ariza topshirish kerak.",
+          image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600",
+          category: "Fan",
+          date: new Date().toLocaleDateString('uz-UZ'),
+          author: "Admin"
+        },
+        {
+          id: 'news8',
+          title: "🤖 Robototexnika - Bepul Kurslar",
+          content: "Robototexnika to'garagiga qabul boshlandi. 5-9 sinf o'quvchilari uchun bepul darslar. Dasturlash, elektronika va mexanika asoslari o'rgatiladi. Eng yaxshi o'quvchilar xalqaro olimpiadalarda qatnashish imkoniyatiga ega.",
+          image: "https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=600",
+          category: "Texnologiya",
+          date: new Date().toLocaleDateString('uz-UZ'),
+          author: "Admin"
+        },
+        {
+          id: 'news9',
+          title: "📝 Yozgi Ta'til - IELTS Kurslari",
+          content: "Yozgi ta'til davomida ingliz tili va IELTS tayyorlov kurslari tashkil etiladi. Kurslar tajribali o'qituvchilar tomonidan olib boriladi. Kurs yakunida sertifikat beriladi. Cheklangan o'rinlar!",
+          image: "https://images.unsplash.com/photo-1510511459019-5dda7724fd87?w=600",
+          category: "Umumiy",
+          date: new Date().toLocaleDateString('uz-UZ'),
+          author: "Admin"
+        },
+        {
+          id: 'news10',
+          title: "🎭 Teatr Studiyasi - Yangi Spektakl",
+          content: "Maktab teatr studiyasi yangi spektakl ustida ishlamoqda. 'Alisher Navoiy hayoti' spektaklining premyerasi may oyida bo'lib o'tadi. Spektaklda ishtirok etish uchun barcha o'quvchilar taklif qilinadi.",
+          image: "https://images.unsplash.com/photo-1473163928189-364b2c4e1135?w=600",
+          category: "Madaniyat",
+          date: new Date().toLocaleDateString('uz-UZ'),
+          author: "Admin"
+        }
+      ];
+      localStorage.setItem('smartSchoolNews_v6', JSON.stringify(news));
+    }
+
+    // ===== DEFAULT COMMENTS =====
+    if (Object.keys(comments).length === 0) {
+      comments = {
+        news1: [
+          { author: "Admin", text: "Tabriklaymiz! Ajoyib natija! 🎉", date: new Date().toLocaleDateString('uz-UZ'), time: new Date().toLocaleTimeString() }
+        ],
+        news2: [
+          { author: "Ali Valiyev", text: "Finalga tayyormiz! 9-sinf g'olib chiqadi! ⚽", date: new Date().toLocaleDateString('uz-UZ'), time: new Date().toLocaleTimeString() }
+        ],
+        news3: [
+          { author: "Zebo", text: "San'at haftaligini kutib qolamiz! 🎨", date: new Date().toLocaleDateString('uz-UZ'), time: new Date().toLocaleTimeString() }
+        ],
+        news6: [
+          { author: "Jasur", text: "Men qatnashaman! 🔬", date: new Date().toLocaleDateString('uz-UZ'), time: new Date().toLocaleTimeString() }
+        ],
+        news9: [
+          { author: "Madina", text: "IELTS kursiga yozilmoqchiman", date: new Date().toLocaleDateString('uz-UZ'), time: new Date().toLocaleTimeString() }
+        ]
+      };
+      localStorage.setItem('smartSchoolComments_v6', JSON.stringify(comments));
+    }
+
+    // ===== DEFAULT LIKES =====
+    if (Object.keys(likes).length === 0) {
+      likes = {
+        news1: 15,
+        news2: 8,
+        news3: 5,
+        news4: 12,
+        news5: 3,
+        news6: 34,
+        news8: 11,
+        news9: 33,
+        news10: 44
+      };
+      localStorage.setItem('smartSchoolLikes_v6', JSON.stringify(likes));
+    }
+
+    // ===== DEFAULT USERS - TO'G'RI HASH BILAN =====
+    if (users.length === 0) {
+      users = [
+        { username: 'admin', pwdHash: secureHash('Admin123!'), fullName: 'Admin User', className: 'Admin', school: 'Admin', role: 'admin' },
+        { username: 'teacher', pwdHash: secureHash('Teacher123!'), fullName: 'Oqituvchi Ustoz', className: '9A', school: '23-maktab', role: 'teacher' },
+        { username: 'user', pwdHash: secureHash('User123!'), fullName: 'Ali Valiyev', className: '9A', school: '23-maktab', role: 'user' },
+        { username: 'jasur', pwdHash: secureHash('Jasur2026!'), fullName: 'Jasur Ahmedov', className: '10B', school: '23-maktab', role: 'user' },
+        { username: 'madina', pwdHash: secureHash('Madina2026!'), fullName: 'Madina Karimova', className: '11A', school: '23-maktab', role: 'user' }
+      ];
+      localStorage.setItem('smartSchoolUsers_v6', JSON.stringify(users));
+    }
+
+    // ===== CURRENT USER =====
+    let currentUser = JSON.parse(localStorage.getItem('smartSchoolCurrentUser_v6')) || null;
+    let currentNewsId = null;
+
+    // ===== DOM ELEMENTS =====
+    const elements = {
+      userInfo: document.getElementById('user-info'),
+      logoutBtn: document.getElementById('logout-btn'),
+      showLoginBtn: document.getElementById('show-login-btn'),
+      authSection: document.getElementById('auth-section'),
+      loginBox: document.getElementById('login-box'),
+      signupBox: document.getElementById('signup-box'),
+      addSection: document.getElementById('add-news-section'),
+      newsList: document.getElementById('news-list'),
+      profileCard: document.getElementById('profile-card'),
+      modal: document.getElementById('news-modal'),
+      modalTitle: document.getElementById('modal-title'),
+      modalImage: document.getElementById('modal-image'),
+      modalContent: document.getElementById('modal-content'),
+      modalCategory: document.getElementById('modal-category'),
+      modalDate: document.getElementById('modal-date'),
+      modalAuthor: document.getElementById('modal-author'),
+      loading: document.getElementById('loading'),
+      imageUpload: document.getElementById('image-upload'),
+      imagePreview: document.getElementById('image-preview'),
+      newsImage: document.getElementById('news-image'),
+      categoryFilter: document.getElementById('category-filter'),
+      searchInput: document.getElementById('search-input'),
+      searchClear: document.getElementById('search-clear'),
+      signupPassword: document.getElementById('signup-password'),
+      signupSubmit: document.getElementById('signup-submit'),
+      commentInput: document.getElementById('comment-input'),
+      commentBtn: document.getElementById('comment-btn'),
+      commentsList: document.getElementById('comments-list'),
+      commentCount: document.getElementById('comment-count'),
+      likeBtn: document.getElementById('like-btn'),
+      likeCount: document.getElementById('like-count')
+    };
+
+    let activeCategory = 'barchasi';
+    let searchTerm = '';
+
+    // ===== PASSWORD VALIDATION LISTENER =====
+    if (elements.signupPassword) {
+      elements.signupPassword.addEventListener('input', function(e) {
+        const isValid = validatePassword(e.target.value);
+        elements.signupSubmit.disabled = !isValid;
+      });
+    }
+
+    // ===== SEARCH FUNCTIONALITY =====
+    elements.searchInput.addEventListener('input', function(e) {
+      searchTerm = e.target.value.toLowerCase().trim();
+      elements.searchClear.style.display = searchTerm ? 'block' : 'none';
+      renderNews();
+    });
+
+    elements.searchClear.addEventListener('click', function() {
+      elements.searchInput.value = '';
+      searchTerm = '';
+      elements.searchClear.style.display = 'none';
+      renderNews();
+    });
+
+    // ===== UI UPDATE =====
+    function updateUI() {
+      if (currentUser) {
+        elements.userInfo.textContent = `${currentUser.fullName} (${currentUser.role === 'admin' ? '👑 Admin' : currentUser.role === 'teacher' ? '📖 O\'qituvchi' : '🎓 O\'quvchi'})`;
+        elements.logoutBtn.classList.remove('hidden');
+        elements.showLoginBtn.classList.add('hidden');
+        elements.authSection.classList.add('hidden');
+        elements.profileCard.classList.remove('hidden');
+        
+        elements.profileCard.innerHTML = `
+          <span>👤 ${currentUser.fullName}</span>
+          <span>🏫 ${currentUser.school}</span>
+          <span>📚 ${currentUser.className || '—'}</span>
+          <span>📧 ${currentUser.username}</span>
+        `;
+
+        elements.addSection.classList.toggle('hidden', !(currentUser.role === 'admin' || currentUser.role === 'teacher'));
+      } else {
+        elements.userInfo.textContent = '👤 Mehmon';
+        elements.logoutBtn.classList.add('hidden');
+        elements.showLoginBtn.classList.remove('hidden');
+        elements.addSection.classList.add('hidden');
+        elements.profileCard.classList.add('hidden');
+      }
+    }
+
+    // ===== RENDER NEWS =====
+    function renderNews() {
+      elements.loading.classList.remove('hidden');
+      
+      setTimeout(() => {
+        let filteredNews = [...news];
+        
+        if (activeCategory !== 'barchasi') {
+          filteredNews = filteredNews.filter(item => item.category === activeCategory);
+        }
+        
+        if (searchTerm) {
+          filteredNews = filteredNews.filter(item => 
+            item.title.toLowerCase().includes(searchTerm) || 
+            item.content.toLowerCase().includes(searchTerm)
+          );
+        }
+
+        if (filteredNews.length === 0) {
+          elements.newsList.innerHTML = '<div style="text-align: center; padding: 60px; color: white; font-size: 20px;">📭 Hech qanday yangilik topilmadi</div>';
+        } else {
+          elements.newsList.innerHTML = filteredNews.map((item) => {
+            const likeCount = likes[item.id] || 0;
+            const commentCount = comments[item.id]?.length || 0;
+            
+            return `
+              <div class="news-card" data-id="${item.id}">
+                <img src="${item.image}" alt="${item.title}" style="width:100%; height:250px; object-fit:cover;">
+                <div class="news-info">
+                  <h3>${item.title}</h3>
+                  <p>${item.content.substring(0, 120)}...</p>
+                  <div class="news-meta">
+                    <span class="meta-tag">${item.category}</span>
+                    <div class="news-stats">
+                      <span>❤️ ${likeCount}</span>
+                      <span>💬 ${commentCount}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        document.querySelectorAll('.news-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const newsId = card.dataset.id;
+            openModal(newsId);
+          });
+        });
+
+        elements.loading.classList.add('hidden');
+      }, 300);
+    }
+
+    // ===== OPEN MODAL =====
+    function openModal(newsId) {
+      currentNewsId = newsId;
+      const item = news.find(n => n.id === newsId);
+      if (!item) return;
+
+      elements.modalTitle.textContent = item.title;
+      elements.modalContent.textContent = item.content;
+      elements.modalCategory.textContent = item.category;
+      elements.modalDate.textContent = item.date;
+      elements.modalAuthor.textContent = `👤 ${item.author || 'Admin'}`;
+      
+      elements.modalImage.src = item.image;
+      elements.modalImage.style.display = 'block';
+
+      if (currentUser) {
+        const userLiked = JSON.parse(localStorage.getItem(`liked_${newsId}_${currentUser.username}`)) || false;
+        elements.likeBtn.classList.toggle('liked', userLiked);
+      } else {
+        elements.likeBtn.classList.remove('liked');
+      }
+      elements.likeCount.textContent = likes[newsId] || 0;
+
+      loadComments(newsId);
+      
+      elements.modal.classList.add('active');
+    }
+
+    // ===== LOAD COMMENTS =====
+    function loadComments(newsId) {
+      const newsComments = comments[newsId] || [];
+      elements.commentCount.textContent = newsComments.length;
+      
+      if (newsComments.length === 0) {
+        elements.commentsList.innerHTML = '<p style="color: var(--gray); text-align: center; padding: 20px;">💭 Hali izohlar yo\'q. Birinchi izoh qoldiring!</p>';
+      } else {
+        elements.commentsList.innerHTML = newsComments.map(c => `
+          <div class="comment-item">
+            <div class="comment-header">
+              <span class="comment-author">👤 ${c.author}</span>
+              <span class="comment-date">${c.date} ${c.time || ''}</span>
+            </div>
+            <div class="comment-text">${c.text}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ===== ADD COMMENT =====
+    elements.commentBtn.addEventListener('click', function() {
+      if (!currentUser) {
+        alert('Iltimos, avval tizimga kiring!');
+        return;
+      }
+
+      const commentText = elements.commentInput.value.trim();
+      if (!commentText) return;
+
+      if (!comments[currentNewsId]) {
+        comments[currentNewsId] = [];
+      }
+
+      const newComment = {
+        author: currentUser.fullName,
+        text: commentText,
+        date: new Date().toLocaleDateString('uz-UZ'),
+        time: new Date().toLocaleTimeString()
+      };
+
+      comments[currentNewsId].push(newComment);
+      localStorage.setItem('smartSchoolComments_v6', JSON.stringify(comments));
+
+      elements.commentInput.value = '';
+      loadComments(currentNewsId);
+    });
+
+    // ===== LIKE BUTTON =====
+    elements.likeBtn.addEventListener('click', function() {
+      if (!currentUser) {
+        alert('Iltimos, avval tizimga kiring!');
+        return;
+      }
+
+      const newsId = currentNewsId;
+      const userKey = `liked_${newsId}_${currentUser.username}`;
+      const userLiked = JSON.parse(localStorage.getItem(userKey)) || false;
+
+      if (!userLiked) {
+        likes[newsId] = (likes[newsId] || 0) + 1;
+        localStorage.setItem(userKey, JSON.stringify(true));
+        elements.likeBtn.classList.add('liked');
+      } else {
+        likes[newsId] = Math.max((likes[newsId] || 1) - 1, 0);
+        localStorage.removeItem(userKey);
+        elements.likeBtn.classList.remove('liked');
+      }
+
+      elements.likeCount.textContent = likes[newsId];
+      localStorage.setItem('smartSchoolLikes_v6', JSON.stringify(likes));
+      renderNews();
+    });
+
+    // ===== CLOSE MODAL =====
+    document.querySelector('.close-modal').addEventListener('click', () => {
+      elements.modal.classList.remove('active');
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === elements.modal) {
+        elements.modal.classList.remove('active');
+      }
+    });
+
+    // ===== CATEGORY FILTER =====
+    document.querySelectorAll('.category-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.cat;
+        renderNews();
+      });
+    });
+
+    // ===== AUTH TOGGLES =====
+    elements.showLoginBtn.addEventListener('click', () => {
+      elements.authSection.classList.remove('hidden');
+      elements.loginBox.classList.remove('hidden');
+      elements.signupBox.classList.add('hidden');
+    });
+
+    document.getElementById('to-signup').addEventListener('click', () => {
+      elements.loginBox.classList.add('hidden');
+      elements.signupBox.classList.remove('hidden');
+    });
+
+    document.getElementById('to-login').addEventListener('click', () => {
+      elements.signupBox.classList.add('hidden');
+      elements.loginBox.classList.remove('hidden');
+    });
+
+    // ===== SIGNUP =====
+    document.getElementById('signup-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const username = document.getElementById('signup-username').value.trim();
+      const password = document.getElementById('signup-password').value;
+      const fullName = document.getElementById('signup-fullname').value.trim();
+      const className = document.getElementById('signup-class').value.trim();
+      const school = document.getElementById('signup-school').value.trim();
+      const role = document.getElementById('signup-role').value;
+
+      if (!validatePassword(password)) {
+        alert('Parol barcha talablarga javob berishi kerak!');
+        return;
+      }
+
+      if (users.some(u => u.username === username)) {
+        alert('Bu username allaqachon mavjud!');
+        return;
+      }
+
+      const newUser = {
+        username,
+        pwdHash: secureHash(password),
+        fullName,
+        className: className || '—',
+        school,
+        role
+      };
+
+      users.push(newUser);
+      localStorage.setItem('smartSchoolUsers_v6', JSON.stringify(users));
+      
+      alert('✅ Muvaffaqiyatli ro\'yxatdan o\'tdingiz! Endi tizimga kiring.');
+      document.getElementById('signup-form').reset();
+      document.getElementById('to-login').click();
+    });
+
+    // ===== LOGIN =====
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      const hash = secureHash(password);
+      
+      const user = users.find(u => u.username === username && u.pwdHash === hash);
+      
+      if (user) {
+        localStorage.setItem('smartSchoolCurrentUser_v6', JSON.stringify(user));
+        currentUser = user;
+        updateUI();
+        elements.authSection.classList.add('hidden');
+        alert(`✨ Xush kelibsiz, ${user.fullName}!`);
+        renderNews();
+      } else {
+        alert('❌ Login yoki parol noto\'g\'ri!');
+      }
+    });
+
+    // ===== LOGOUT =====
+    elements.logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem('smartSchoolCurrentUser_v6');
+      currentUser = null;
+      updateUI();
+      renderNews();
+    });
+
+    // ===== IMAGE PREVIEW =====
+    elements.imageUpload.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        if (file.size > 5 * 1024 * 1024) {
+          alert('Rasm hajmi 5MB dan kichik bo\'lishi kerak!');
+          return;
+        }
+        
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          elements.imagePreview.src = ev.target.result;
+          elements.imagePreview.classList.remove('hidden');
+          elements.newsImage.value = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // ===== ADD NEWS =====
+    document.getElementById('news-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'teacher')) {
+        alert('Faqat admin va o\'qituvchilar yangilik qo\'sha oladi!');
+        return;
+      }
+
+      const title = document.getElementById('news-title').value.trim();
+      const content = document.getElementById('news-content').value.trim();
+      const category = document.getElementById('news-category').value;
+      const image = elements.newsImage.value;
+
+      if (!title || !content) {
+        alert('Sarlavha va matnni to\'ldiring!');
+        return;
+      }
+
+      const newNews = {
+        id: 'news' + Date.now() + Math.random().toString(36).substring(2, 9),
+        title,
+        content,
+        category,
+        image: image || '',
+        date: new Date().toLocaleDateString('uz-UZ'),
+        author: currentUser.fullName
+      };
+
+      news.unshift(newNews);
+      localStorage.setItem('smartSchoolNews_v6', JSON.stringify(news));
+      
+      document.getElementById('news-form').reset();
+      elements.imagePreview.classList.add('hidden');
+      elements.imagePreview.src = '';
+      elements.newsImage.value = '';
+      
+      alert('✅ Yangilik muvaffaqiyatli qo\'shildi!');
+      renderNews();
+    });
+
+    // ===== INITIALIZE =====
+    updateUI();
+    renderNews();
+
+    // ===== LOCALSTORAGE NI TOZALASH (FAQAT TEST UCHUN) =====
+    // Agar eski ma'lumotlar qolgan bo'lsa, quyidagi qatorlarni oching:
+    // localStorage.removeItem('smartSchoolUsers_v5');
+    // localStorage.removeItem('smartSchoolNews_v5');
+    // localStorage.removeItem('smartSchoolComments_v5');
+    // localStorage.removeItem('smartSchoolLikes_v5');
+    // localStorage.removeItem('smartSchoolCurrentUser_v5');
+  })();
+</script>
+</body>
+</html>
